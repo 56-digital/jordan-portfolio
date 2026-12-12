@@ -7,8 +7,9 @@ import { CaseStudyModal } from '@/components/case-study-modal';
 import { CvContent, CvContentData } from '@/components/cv-content';
 import { SlideModal } from '@/components/slide-modal';
 import { SpeakingContent, SpeakingContentData } from '@/components/speaking-content';
-import { LogoCard, PortfolioContent, PortfolioParagraphBlock } from '@/lib/portfolio-types';
+import { CaseStudy, LogoCard, PortfolioContent, PortfolioParagraphBlock } from '@/lib/portfolio-types';
 import {
+  firstNonEmptyMedia,
   getCaseStudySlugs,
   isVideoAsset,
   normalizeLinkUrl,
@@ -94,8 +95,12 @@ function computePreviewPosition(rect: DOMRect, anchor: 'left' | 'center' | 'righ
   return { x, y, transform: placeRight ? 'translate(0, -50%)' : 'translate(-100%, -50%)' };
 }
 
-function buildUnknownLogo(id: string, card?: LogoCard) {
+function buildUnknownLogo(id: string, card?: LogoCard, caseStudy?: CaseStudy | null) {
   const hasImage = Boolean(card?.logoFile);
+  // Brands added through Sanity (no hardcoded registry entry) still count as
+  // projects when a case study exists, so they link to /work/<id> and show
+  // the case study's first media on hover, like the built-in brands.
+  const isProject = Boolean(caseStudy);
   const classSlug = id.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 
   return {
@@ -113,8 +118,8 @@ function buildUnknownLogo(id: string, card?: LogoCard) {
       link: normalizeLinkUrl(card?.link ?? ''),
       linkText: card?.linkText ?? ''
     },
-    isProject: false,
-    hoverMedia: ''
+    isProject,
+    hoverMedia: isProject ? firstNonEmptyMedia(caseStudy?.slides ?? []) : ''
   };
 }
 
@@ -311,7 +316,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
     (event: MouseEvent<HTMLElement>, logoId: string) => {
       if (!supportsHover()) return;
 
-      const resolved = resolveLogo(logoId, content) ?? buildUnknownLogo(logoId, content.logoCards[logoId]);
+      const resolved = resolveLogo(logoId, content) ?? buildUnknownLogo(logoId, content.logoCards[logoId], content.caseStudies[logoId]);
       const media = resolved.hoverMedia ? encodeURI(toPublicPath(resolved.hoverMedia)) : '';
 
       if (resolved.isProject || media) {
@@ -364,7 +369,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
         return;
       }
 
-      const resolved = resolveLogo(logoId, content) ?? buildUnknownLogo(logoId, content.logoCards[logoId]);
+      const resolved = resolveLogo(logoId, content) ?? buildUnknownLogo(logoId, content.logoCards[logoId], content.caseStudies[logoId]);
 
       if (resolved.isProject) {
         event.preventDefault();
@@ -450,7 +455,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
               }
 
               const logoId = piece.logoId;
-              const resolved = resolveLogo(logoId, content) ?? buildUnknownLogo(logoId, content.logoCards[logoId]);
+              const resolved = resolveLogo(logoId, content) ?? buildUnknownLogo(logoId, content.logoCards[logoId], content.caseStudies[logoId]);
               const className = `${resolved.definition.className}${resolved.isProject ? ' logo-project' : ''} fade-item`;
               const tokenKey = piece.key || `token-${paragraphIndex}-${partIndex}-${logoId}`;
 
