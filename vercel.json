@@ -1,1 +1,10 @@
-{ "framework": "nextjs" }
+{
+  "framework": "nextjs",
+  "redirects": [
+    {
+      "source": "/portfolio",
+      "destination": "https://docs.google.com/presentation/d/e/2PACX-1vRIA3uDL5itdJ_hI0LP0YzvEENGGi6RCFVi6xGc0qexHmGYZ_1hQ9NzuovKhsKQIEFPtX9zpx0CRHKX/pub?delayms=3000&loop=false&start=false",
+      "permanent": false
+    }
+  ]
+}
