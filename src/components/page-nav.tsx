@@ -87,6 +87,10 @@ export function PageNav() {
 
         /* ── ≤ 768px: tighten tracking and gaps ────────────────────── */
         @media (max-width: 768px) {
+          .page-nav-sep-2,
+          .page-nav-email {
+            display: none;
+          }
           .page-nav-inner {
             padding: 0 24px;
             letter-spacing: 0.2em;
@@ -135,6 +139,8 @@ export function PageNav() {
             <span className="page-nav-item page-nav-strategy">Brand Strategy</span>
             <span className="page-nav-sep page-nav-sep-1" aria-hidden="true" />
             <span className="page-nav-item page-nav-location">New York</span>
+            <span className="page-nav-sep page-nav-sep-2" aria-hidden="true" />
+            <a href="mailto:jordan@jordansowunmi.com" className="page-nav-item page-nav-email">jordan@jordansowunmi.com</a>
           </div>
 
         </div>
