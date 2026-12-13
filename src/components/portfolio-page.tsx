@@ -404,7 +404,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
           <span className="separator" />
           <button className="nav-panel-link" onClick={() => setActivePanel('speaking')}>Speaking</button>
           <span className="separator desktop-only" />
-          <EmailCopy email="HELLO@JORDANSOWUNMI.COM" className="desktop-only" />
+          <EmailCopy email="JORDAN@JORDANSOWUNMI.COM" className="desktop-only" />
         </div>
       </nav>
 
@@ -529,7 +529,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
                 : <span key={`m-${i}`} className="fade-item">{token}</span>
             )}
           </span>
-          <span className="fade-item"><EmailCopy email="hello@jordansowunmi.com" /></span>
+          <span className="fade-item"><EmailCopy email="jordan@jordansowunmi.com" /></span>
         </p>
       </main>
 
@@ -626,7 +626,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
       </SlideModal>
 
       <footer className="mobile-footer">
-        <EmailCopy email="HELLO@JORDANSOWUNMI.COM" />
+        <EmailCopy email="JORDAN@JORDANSOWUNMI.COM" />
       </footer>
     </div>
   );
