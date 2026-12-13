@@ -6,7 +6,7 @@ import { SITE_URL } from '@/lib/site';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Jordan Sowunmi',
-  description: 'Strategy Director and VP Brand Consultant portfolio.'
+  description: 'Jordan Sowunmi is a fractional head of strategy and growth in New York City. He makes brands worth joining.'
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
