@@ -16,6 +16,7 @@ const caseStudySlideFields = `
   title,
   richText,
   "image": coalesce(mediaFile.asset->url, mediaPath),
+  "gallery": gallery[].asset->url,
   showVideoControls
 `;
 
