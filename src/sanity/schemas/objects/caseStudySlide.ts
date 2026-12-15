@@ -13,7 +13,7 @@ export default defineType({
     defineField({
       name: 'richText',
       title: 'Body Text',
-      description: 'Supports headings, bold/italic, and bullet lists.',
+      description: 'Supports headings, bold/italic, bullet lists and links.',
       type: 'array',
       of: [
         defineArrayMember({
@@ -29,7 +29,21 @@ export default defineType({
               { title: 'Bold', value: 'strong' },
               { title: 'Italic', value: 'em' }
             ],
-            annotations: []
+            annotations: [
+              {
+                name: 'link',
+                type: 'object',
+                title: 'Link',
+                fields: [
+                  {
+                    name: 'href',
+                    type: 'url',
+                    title: 'URL',
+                    validation: (Rule) => Rule.uri({ scheme: ['http', 'https', 'mailto'] })
+                  }
+                ]
+              }
+            ]
           }
         })
       ]

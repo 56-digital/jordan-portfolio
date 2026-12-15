@@ -17,6 +17,17 @@ const portableTextComponents: PortableTextComponents = {
   },
   listItem: {
     bullet: ({ children }) => <li>{children}</li>
+  },
+  marks: {
+    link: ({ children, value }) => {
+      const href = typeof value?.href === 'string' ? value.href : '';
+      if (!href) return <>{children}</>;
+      return (
+        <a href={href} target="_blank" rel="noopener noreferrer">
+          {children}
+        </a>
+      );
+    }
   }
 };
 
