@@ -17,6 +17,7 @@ import {
   tokenizeParagraph,
   toPublicPath
 } from '@/lib/portfolio-utils';
+import { DEFAULT_CONTACT_EMAIL } from '@/lib/site';
 
 interface PortfolioPageProps {
   content: PortfolioContent;
@@ -227,6 +228,7 @@ function EmailCopy({ email, className = '' }: { email: string; className?: strin
 }
 
 export function PortfolioPage({ content, cvData, speakingData }: PortfolioPageProps) {
+  const contactEmail = content.contactEmail || DEFAULT_CONTACT_EMAIL;
   const [hoverState, setHoverState] = useState<HoverState>(null);
   const [activeCaseStudy, setActiveCaseStudy] = useState<string | null>(null);
   const [activePanel, setActivePanel] = useState<'cv' | 'speaking' | null>(null);
@@ -404,7 +406,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
           <span className="separator" />
           <button className="nav-panel-link" onClick={() => setActivePanel('speaking')}>Speaking</button>
           <span className="separator desktop-only" />
-          <EmailCopy email="JORDAN@JORDANSOWUNMI.COM" className="desktop-only" />
+          <EmailCopy email={contactEmail.toUpperCase()} className="desktop-only" />
         </div>
       </nav>
 
@@ -529,7 +531,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
                 : <span key={`m-${i}`} className="fade-item">{token}</span>
             )}
           </span>
-          <span className="fade-item"><EmailCopy email="jordan@jordansowunmi.com" /></span>
+          <span className="fade-item"><EmailCopy email={contactEmail} /></span>
         </p>
       </main>
 
@@ -626,7 +628,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
       </SlideModal>
 
       <footer className="mobile-footer">
-        <EmailCopy email="JORDAN@JORDANSOWUNMI.COM" />
+        <EmailCopy email={contactEmail.toUpperCase()} />
       </footer>
     </div>
   );

@@ -31,6 +31,7 @@ export interface PortfolioContent {
   caseStudies: Record<string, CaseStudy>;
   paragraphs: string[];
   paragraphBlocks?: PortfolioParagraphBlock[];
+  contactEmail?: string;
 }
 
 export interface PortfolioReferenceMarkDef {

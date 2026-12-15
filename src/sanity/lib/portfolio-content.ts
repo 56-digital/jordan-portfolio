@@ -163,6 +163,7 @@ function normalizePortfolioContent(result: PortfolioPageQueryResult): PortfolioC
   return {
     paragraphs: [],
     paragraphBlocks,
+    contactEmail: asString(result?.contactEmail).trim() || undefined,
     logoCards: sanitizeLogoCards(result, referencedLogoIds),
     caseStudies: sanitizeCaseStudies(result, referencedLogoIds)
   };
@@ -198,6 +199,7 @@ export async function getPortfolioContent(): Promise<PortfolioContent> {
     return {
       paragraphs: content.paragraphs.length ? content.paragraphs : fallbackContent.paragraphs,
       paragraphBlocks: content.paragraphBlocks?.length ? content.paragraphBlocks : undefined,
+      contactEmail: content.contactEmail,
       logoCards: {
         ...fallbackContent.logoCards,
         ...content.logoCards

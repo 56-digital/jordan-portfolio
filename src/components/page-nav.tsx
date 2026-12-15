@@ -1,5 +1,8 @@
 import Link from 'next/link';
 
+import { DEFAULT_CONTACT_EMAIL } from '@/lib/site';
+import { getPortfolioContent } from '@/sanity/lib/portfolio-content';
+
 /**
  * PageNav — fixed top nav shared across CV, Speaking, and any other
  * sub-pages. Renders "← Back" on the left and the identity tagline
@@ -10,7 +13,10 @@ import Link from 'next/link';
  *   ≤ 600px  reduce font-size and letter-spacing to fit
  *   ≤ 390px  reduce further for the smallest phones
  */
-export function PageNav() {
+export async function PageNav() {
+  const content = await getPortfolioContent();
+  const contactEmail = content.contactEmail || DEFAULT_CONTACT_EMAIL;
+
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: `
@@ -140,7 +146,7 @@ export function PageNav() {
             <span className="page-nav-sep page-nav-sep-1" aria-hidden="true" />
             <span className="page-nav-item page-nav-location">New York</span>
             <span className="page-nav-sep page-nav-sep-2" aria-hidden="true" />
-            <a href="mailto:jordan@jordansowunmi.com" className="page-nav-item page-nav-email">jordan@jordansowunmi.com</a>
+            <a href={`mailto:${contactEmail}`} className="page-nav-item page-nav-email">{contactEmail}</a>
           </div>
 
         </div>
