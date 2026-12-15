@@ -25,6 +25,11 @@ function asString(value: unknown): string {
   return typeof value === 'string' ? value : '';
 }
 
+function asStringList(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0);
+}
+
 function getReferencedLogoIds(result: PortfolioPageQueryResult): Set<string> {
   const ids = new Set<string>();
 
@@ -90,7 +95,8 @@ function sanitizeCaseStudies(
         title: asString(slide?.title),
         richText: Array.isArray(slide?.richText) ? (slide.richText as PortableTextBlock[]) : undefined,
         image: asString(slide?.image),
-        showVideoControls: Boolean(slide?.showVideoControls)
+        showVideoControls: Boolean(slide?.showVideoControls),
+        gallery: asStringList((slide as { gallery?: unknown } | null)?.gallery)
       }))
     };
   }
