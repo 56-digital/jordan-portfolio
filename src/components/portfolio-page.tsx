@@ -517,20 +517,11 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
         ))}
 
         <p>
-          <span className="desktop-only">
-            {'To discuss a project or just say hi, email me at: '.split(/(\s+)/).filter(Boolean).map((token, i) =>
-              /^\s+$/.test(token)
-                ? <Fragment key={`d-${i}`}>{token}</Fragment>
-                : <span key={`d-${i}`} className="fade-item">{token}</span>
-            )}
-          </span>
-          <span className="mobile-only">
-            {'To discuss a project or just say hi: '.split(/(\s+)/).filter(Boolean).map((token, i) =>
-              /^\s+$/.test(token)
-                ? <Fragment key={`m-${i}`}>{token}</Fragment>
-                : <span key={`m-${i}`} className="fade-item">{token}</span>
-            )}
-          </span>
+          {'email him at '.split(/(\s+)/).filter(Boolean).map((token, i) =>
+            /^\s+$/.test(token)
+              ? <Fragment key={`c-${i}`}>{token}</Fragment>
+              : <span key={`c-${i}`} className="fade-item">{token}</span>
+          )}
           <span className="fade-item"><EmailCopy email={contactEmail} /></span>
         </p>
       </main>
