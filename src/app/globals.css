@@ -452,6 +452,32 @@ body {
   max-width: 620px;
 }
 
+/* Gallery — extra media from a slide's Gallery field, side by side */
+.cs-gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cs-gallery .cs-media img,
+.cs-gallery .cs-media video {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+@media (max-width: 1024px) {
+  .cs-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
 /* Bare mode — the parent page controls column width/padding itself */
 .cs-panel-body--bare .cs-slide-block {
   padding-left: 0;
