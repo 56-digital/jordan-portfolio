@@ -95,11 +95,22 @@ export function CaseStudySlides({ slides, bare = false }: CaseStudySlidesProps) 
       {slides.map((slide, index) => {
         const media = slide.image?.trim();
         const publicMediaPath = media ? encodeURI(toPublicPath(media)) : '';
+        const gallery = (slide.gallery ?? [])
+          .map((item) => item.trim())
+          .filter(Boolean)
+          .map((item) => encodeURI(toPublicPath(item)));
 
         return (
           <div key={index} className="cs-slide-block">
             {publicMediaPath ? (
               <CaseStudySlideMedia path={publicMediaPath} showVideoControls={slide.showVideoControls} />
+            ) : null}
+            {gallery.length ? (
+              <div className="cs-gallery">
+                {gallery.map((item, itemIndex) => (
+                  <CaseStudySlideMedia key={`${index}-${itemIndex}`} path={item} />
+                ))}
+              </div>
             ) : null}
             <div className="cs-slide-block-text casestudy-slide-text">
               {slide.title ? <p className="cs-slide-title">{slide.title}</p> : null}
