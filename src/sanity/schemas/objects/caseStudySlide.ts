@@ -50,6 +50,20 @@ export default defineType({
       }
     }),
     defineField({
+      name: 'gallery',
+      title: 'Gallery',
+      description: 'Optional. Extra images or videos shown side by side in a grid under the main media. Good for vertical TikToks and Reels. Videos autoplay muted on loop.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'file',
+          options: {
+            accept: 'image/*,video/*'
+          }
+        })
+      ]
+    }),
+    defineField({
       name: 'showVideoControls',
       title: 'Show Video Controls',
       description: 'Only applies when the media above is a video. When off, the video autoplays muted on loop with just a mute toggle. When on, it shows the native play/pause/volume/seek controls and does not autoplay.',
