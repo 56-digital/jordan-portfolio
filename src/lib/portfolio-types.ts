@@ -16,6 +16,8 @@ export interface CaseStudySlide {
   richText?: PortableTextBlock[];
   title?: string;
   showVideoControls?: boolean;
+  /** Extra media shown in a grid under the main media. */
+  gallery?: string[];
 }
 
 export interface CaseStudy {
