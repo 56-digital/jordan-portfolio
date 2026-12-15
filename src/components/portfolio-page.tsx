@@ -203,7 +203,7 @@ function portableParagraphToPieces(block: PortfolioParagraphBlock, paragraphInde
   return pieces;
 }
 
-function EmailCopy({ email, className = '' }: { email: string; className?: string }) {
+function EmailCopy({ email, className = '', suffix = '' }: { email: string; className?: string; suffix?: string }) {
   const [isCopied, setIsCopied] = useState(false);
 
   const onCopy = async () => {
@@ -218,7 +218,7 @@ function EmailCopy({ email, className = '' }: { email: string; className?: strin
 
   return (
     <span className={`email-copy ${className} ${isCopied ? 'copied' : ''}`} data-email={email} onClick={onCopy}>
-      <span className="email-copy-text">{email}</span>
+      <span className="email-copy-text">{email}{suffix}</span>
       <svg className="email-copy-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <rect x="9" y="9" width="13" height="13" rx="2" />
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
@@ -517,12 +517,12 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
         ))}
 
         <p>
-          {'email him at '.split(/(\s+)/).filter(Boolean).map((token, i) =>
+          {'Email him at '.split(/(\s+)/).filter(Boolean).map((token, i) =>
             /^\s+$/.test(token)
               ? <Fragment key={`c-${i}`}>{token}</Fragment>
               : <span key={`c-${i}`} className="fade-item">{token}</span>
           )}
-          <span className="fade-item"><EmailCopy email={contactEmail} /></span>
+          <span className="fade-item"><EmailCopy email={contactEmail} suffix="." /></span>
         </p>
       </main>
 
