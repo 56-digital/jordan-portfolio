@@ -1182,3 +1182,85 @@ body {
     max-height: 45vh;
   }
 }
+
+/* ── Password-gated case studies ─────────────────────────────── */
+.logo-locked {
+  gap: 6px;
+}
+
+.logo-lock {
+  flex: none;
+  opacity: 0.7;
+  color: #fff;
+}
+
+.unlock-content {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 18vh 24px 80px;
+}
+
+.unlock-title {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.unlock-copy {
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 28px;
+}
+
+.unlock-copy a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.unlock-form {
+  display: flex;
+  gap: 8px;
+}
+
+.unlock-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+
+.unlock-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.unlock-button {
+  height: 44px;
+  padding: 0 20px;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.unlock-button:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.unlock-error {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: #ff8a80;
+}

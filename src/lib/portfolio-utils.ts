@@ -93,6 +93,21 @@ export function getCaseStudySlugs(content: PortfolioContent): string[] {
   return Object.keys(content.caseStudies);
 }
 
+/**
+ * Homepage copy of the content with locked case studies reduced to a stub
+ * (title only), so none of their text or media reaches the browser there.
+ */
+export function withLockedCaseStudiesStripped(
+  content: PortfolioContent,
+  isLocked: (slug: string) => boolean
+): PortfolioContent {
+  const caseStudies: PortfolioContent['caseStudies'] = {};
+  for (const [slug, caseStudy] of Object.entries(content.caseStudies)) {
+    caseStudies[slug] = isLocked(slug) ? { title: caseStudy?.title, locked: true, slides: [] } : caseStudy;
+  }
+  return { ...content, caseStudies };
+}
+
 export function getCaseStudyTitle(slug: string, caseStudy?: CaseStudy | null): string {
   if (caseStudy?.title) return caseStudy.title;
 

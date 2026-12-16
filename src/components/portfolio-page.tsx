@@ -60,6 +60,17 @@ interface ParagraphLogoPiece {
   logoId: string;
 }
 
+function LockIcon() {
+  return (
+    <svg className="logo-lock" viewBox="0 0 16 16" width="11" height="11" aria-label="Password protected" role="img">
+      <path
+        fill="currentColor"
+        d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6.5H4a1 1 0 0 0-1 1V14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7.5a1 1 0 0 0-1-1h-.5V4.5A3.5 3.5 0 0 0 8 1Zm-2 3.5a2 2 0 1 1 4 0v2H6v-2Z"
+      />
+    </svg>
+  );
+}
+
 function supportsHover(): boolean {
   if (typeof window === 'undefined') return false;
   return window.matchMedia('(hover: hover)').matches;
@@ -246,6 +257,12 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
     (slug: string, pushHistory = true) => {
       if (!caseStudySlugs.has(slug)) return;
 
+      // Locked pages skip the modal and go to the password-gated URL.
+      if (content.caseStudies[slug]?.locked) {
+        window.location.href = `/work/${encodeURIComponent(slug)}`;
+        return;
+      }
+
       setActiveCaseStudy(slug);
       setHoverState(null);
 
@@ -254,7 +271,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
         window.history.pushState({ project: slug }, '', `#${safeSlug}`);
       }
     },
-    [caseStudySlugs]
+    [caseStudySlugs, content]
   );
 
   const closeCaseStudy = useCallback((clearHash = true) => {
@@ -275,7 +292,9 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
       const rawHash = window.location.hash.replace(/^#/, '');
       const slug = decodeURIComponent(rawHash);
 
-      if (slug && caseStudySlugs.has(slug)) {
+      if (slug && content.caseStudies[slug]?.locked) {
+        window.location.replace(`/work/${encodeURIComponent(slug)}`);
+      } else if (slug && caseStudySlugs.has(slug)) {
         setActiveCaseStudy(slug);
       } else {
         setActiveCaseStudy(null);
@@ -290,7 +309,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
       window.removeEventListener('popstate', syncFromHash);
       window.removeEventListener('hashchange', syncFromHash);
     };
-  }, [caseStudySlugs]);
+  }, [caseStudySlugs, content]);
 
   useEffect(() => {
     const items = Array.from(document.querySelectorAll<HTMLElement>('.content .fade-item'));
@@ -458,7 +477,9 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
 
               const logoId = piece.logoId;
               const resolved = resolveLogo(logoId, content) ?? buildUnknownLogo(logoId, content.logoCards[logoId], content.caseStudies[logoId]);
-              const className = `${resolved.definition.className}${resolved.isProject ? ' logo-project' : ''} fade-item`;
+              const isLocked = Boolean(content.caseStudies[logoId]?.locked);
+              const className = `${resolved.definition.className}${resolved.isProject ? ' logo-project' : ''}${isLocked ? ' logo-locked' : ''} fade-item`;
+              const lockIcon = isLocked ? <LockIcon /> : null;
               const tokenKey = piece.key || `token-${paragraphIndex}-${partIndex}-${logoId}`;
 
               // Real hrefs (not just onClick) so these are crawlable, indexable
@@ -483,6 +504,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
                 return (
                   <Tag key={tokenKey} {...commonProps}>
                     {resolved.definition.text ?? logoId}
+                    {lockIcon}
                   </Tag>
                 );
               }
@@ -503,6 +525,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
                       loading="lazy"
                       {...(w && h ? { width: w, height: h, style: { aspectRatio: `${w} / ${h}` } } : {})}
                     />
+                    {lockIcon}
                   </Tag>
                 );
               }
@@ -510,6 +533,7 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
               return (
                 <Tag key={tokenKey} {...commonProps}>
                   {logoId}
+                  {lockIcon}
                 </Tag>
               );
             })}

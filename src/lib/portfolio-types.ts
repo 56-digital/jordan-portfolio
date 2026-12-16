@@ -24,6 +24,8 @@ export interface CaseStudy {
   title?: string;
   role?: string[];
   slides?: CaseStudySlide[];
+  /** Password-gated: content stripped from the homepage, opens /work/<slug>. */
+  locked?: boolean;
 }
 
 export interface PortfolioContent {
