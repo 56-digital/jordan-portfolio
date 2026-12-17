@@ -14,7 +14,22 @@ const logoCardFields = `
 const caseStudySlideFields = `
   _key,
   title,
-  richText,
+  richText[]{
+    ...,
+    markDefs[]{
+      ...,
+      _type == "portfolioReference" => {
+        _key,
+        _type,
+        "logoId": reference->logoId,
+        "title": reference->title,
+        "link": reference->link,
+        "logoFile": coalesce(reference->logoAsset.asset->url, reference->logoFilePath),
+        "logoWidth": reference->logoAsset.asset->metadata.dimensions.width,
+        "logoHeight": reference->logoAsset.asset->metadata.dimensions.height
+      }
+    }
+  },
   "image": coalesce(mediaFile.asset->url, mediaPath),
   "gallery": gallery[].asset->url,
   showVideoControls

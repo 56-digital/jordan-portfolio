@@ -27,6 +27,42 @@ const portableTextComponents: PortableTextComponents = {
           {children}
         </a>
       );
+    },
+    // Inline logo: the highlighted text is swapped for the logo card's image,
+    // linked to the card's URL. The name stays as alt text for screen readers.
+    portfolioReference: ({ children, text, value }) => {
+      const logoFile = typeof value?.logoFile === 'string' ? value.logoFile.trim() : '';
+      const href = typeof value?.link === 'string' ? value.link.trim() : '';
+      const label = (typeof value?.title === 'string' && value.title.trim()) || text || '';
+
+      if (!logoFile) {
+        return href ? (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {children}
+          </a>
+        ) : (
+          <>{children}</>
+        );
+      }
+
+      const slug = typeof value?.logoId === 'string' ? value.logoId : '';
+      const img = <img src={toPublicPath(logoFile)} alt={label} loading="lazy" />;
+
+      return href ? (
+        <a
+          className={`cs-logo cs-logo-${slug}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={label}
+        >
+          {img}
+        </a>
+      ) : (
+        <span className={`cs-logo cs-logo-${slug}`} title={label}>
+          {img}
+        </span>
+      );
     }
   }
 };

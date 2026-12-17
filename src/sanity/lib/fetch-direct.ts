@@ -26,7 +26,7 @@ const query = `*[_type == "portfolioPage"][0]{
   },
   "caseStudies": *[_type == "caseStudy"] | order(coalesce(orderRank, 9999) asc, _updatedAt desc) {
     "id": coalesce(slug.current, logoId), logoId, title, role,
-    slides[]{ _key, title, richText, "image": coalesce(mediaFile.asset->url, mediaPath), showVideoControls }
+    slides[]{ _key, title, richText[]{     ...,     markDefs[]{       ...,       _type == "portfolioReference" => {         _key,         _type,         "logoId": reference->logoId,         "title": reference->title,         "link": reference->link,         "logoFile": coalesce(reference->logoAsset.asset->url, reference->logoFilePath),         "logoWidth": reference->logoAsset.asset->metadata.dimensions.width,         "logoHeight": reference->logoAsset.asset->metadata.dimensions.height       }     }   }, "image": coalesce(mediaFile.asset->url, mediaPath), showVideoControls }
   }
 }`;
 

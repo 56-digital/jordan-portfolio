@@ -520,6 +520,38 @@ body {
 }
 .casestudy-slide-text a:hover { opacity: 0.7; }
 
+/* Inline logos in case study text (publications, awards). Sized to sit in a
+ * 15px/1.8 line without breaking the rhythm; same chip look as the bio. */
+.casestudy-slide-text a.cs-logo,
+.casestudy-slide-text .cs-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+  height: 24px;
+  padding: 0 6px;
+  margin: 0 1px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.casestudy-slide-text a.cs-logo:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.cs-logo img {
+  display: block;
+  width: auto;
+  height: 13px;
+  max-width: 120px;
+  object-fit: contain;
+}
+
 .casestudy-slide-text ul {
   list-style: none;
   padding: 0;

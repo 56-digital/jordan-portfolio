@@ -13,7 +13,7 @@ export default defineType({
     defineField({
       name: 'richText',
       title: 'Body Text',
-      description: 'Supports headings, bold/italic, bullet lists and links.',
+      description: 'Supports headings, bold/italic, bullet lists, links and inline logos.',
       type: 'array',
       of: [
         defineArrayMember({
@@ -40,6 +40,21 @@ export default defineType({
                     type: 'url',
                     title: 'URL',
                     validation: (Rule) => Rule.uri({ scheme: ['http', 'https', 'mailto'] })
+                  }
+                ]
+              },
+              {
+                name: 'portfolioReference',
+                type: 'object',
+                title: 'Logo',
+                description: 'Shows the logo in place of the highlighted text, linked to the logo card URL.',
+                fields: [
+                  {
+                    name: 'reference',
+                    title: 'Logo Card',
+                    type: 'reference',
+                    to: [{ type: 'logoCard' }],
+                    validation: (Rule) => Rule.required()
                   }
                 ]
               }
