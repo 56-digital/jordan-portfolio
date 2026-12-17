@@ -556,9 +556,11 @@ body {
 .cs-logo-adweek img { height: 12px; }
 .cs-logo-sabre img { height: 18px; }
 .cs-logo-effie img { height: 16px; }
+.cs-logo-cannes img { height: 18px; }
 .cs-logo-shorty img,
-.cs-logo-gma img,
 .cs-logo-theoneshow img { height: 20px; }
+/* GMA's file carries extra transparent padding top and bottom */
+.cs-logo-gma img { height: 28px; margin: -2px 0; }
 
 .casestudy-slide-text ul {
   list-style: none;
